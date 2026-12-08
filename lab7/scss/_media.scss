@@ -1,0 +1,15 @@
+@use "functions" as f;
+
+.media {
+  border-top: 1px solid var(--line);
+  video, iframe {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: #101722;
+    object-fit: cover;
+  }
+  &__caption { font-size: f.rem(14); }
+}

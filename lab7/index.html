@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Байгалийн өнгө | Лаборатори 7 · SCSS</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <svg class="u-sr-only" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="flip" viewBox="0 0 24 24"><path d="M20 8a9 9 0 0 0-15-2L3 9m0-6v6h6M4 16a9 9 0 0 0 15 2l2-3m0 6v-6h-6"/></symbol>
+    <symbol id="moon" viewBox="0 0 24 24"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></symbol>
+    <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+  </svg>
+  <header class="header">
+    <div class="container header__bar">
+      <a class="header__brand" href="../index.html" aria-label="Веб зохиомжийн нүүр">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor" stroke="none"/><path stroke="white" d="m6 26 9-16 6 11 4-7 6 12H6Z"/><circle cx="23" cy="9" r="2" stroke="none" fill="white"/></svg>
+        Веб зохиомж
+      </a>
+      <nav class="header__nav" aria-label="Үндсэн цэс">
+        <a href="#gallery">Цомог</a>
+        <a href="#media">Мультимедиа</a>
+      </nav>
+      <button class="header__theme" id="theme" aria-label="Харанхуй горим" aria-pressed="false" title="Өнгөний горим солих">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#moon"/></svg>
+      </button>
+    </div>
+  </header>
+  <main class="container">
+    <section class="gallery" id="gallery" aria-labelledby="title">
+      <div class="gallery__intro">
+        <div>
+          <p class="label">Лаборатори 06</p>
+          <h1 id="title">Байгалийн өнгө</h1>
+          <p>Зураг дээр дарж картыг эргүүлээд тайлбарыг уншаарай.</p>
+        </div>
+        <div class="filters" role="group" aria-label="Зургийн ангилал">
+          <button class="filters__button" aria-pressed="true">Бүгд</button>
+          <button class="filters__button" aria-pressed="false">Уул</button>
+          <button class="filters__button" aria-pressed="false">Ус</button>
+          <button class="filters__button" aria-pressed="false">Ой</button>
+          <button class="filters__button" aria-pressed="false">Хад асга</button>
+        </div>
+      </div>
+      <p class="u-sr-only" role="status"></p>
+      <div class="gallery__grid">
+        <article class="gallery__item" style="--i:0" data-category="Ус">
+          <button class="card" aria-pressed="false" aria-label="Уулсын толь — тайлбар харуулах" aria-describedby="description1">
+            <span class="card__inner">
+              <span class="card__face card__face--front">
+                <img class="card__image" src="img/photo1.jpg" alt="Уулсын дундах нууранд модон байшин, үүлс тусжээ.">
+                <span class="card__caption"><small class="card__category u-mb-1">Ус</small><strong class="card__title">Уулсын толь</strong></span>
+                <span class="card__turn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg></span>
+              </span>
+              <span class="card__face card__face--back" aria-hidden="true">
+                <strong class="card__title">Уулсын толь</strong>
+                <span>Тогтуун усанд уулсын дүрс давтагдана. Баруун доорх модон байшин харцыг нуурын эрэг рүү хөтөлдөг.</span>
+                <span class="card__return"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg> Буцаах</span>
+              </span>
+            </span>
+          </button>
+          <span class="u-sr-only" id="description1">Уулсын дундах нууранд модон байшин, үүлс тусжээ.</span>
+        </article>
+        <article class="gallery__item" style="--i:1" data-category="Хад асга">
+          <button class="card" aria-pressed="false" aria-label="Улаан хавцал — тайлбар харуулах" aria-describedby="description2">
+            <span class="card__inner">
+              <span class="card__face card__face--front">
+                <img class="card__image" src="img/photo2.jpg" alt="Цэнхэр тэнгэрийн дор улаан хаднууд сүндэрлэнэ.">
+                <span class="card__caption"><small class="card__category u-mb-1">Хад асга</small><strong class="card__title">Улаан хавцал</strong></span>
+                <span class="card__turn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg></span>
+              </span>
+              <span class="card__face card__face--back" aria-hidden="true">
+                <strong class="card__title">Улаан хавцал</strong>
+                <span>Дулаан улаан хад, хүйтэн цэнхэр тэнгэр өнгөөрөө эрс ялгарна. Алсад харагдах жижиг хаднууд орон зайн гүнийг мэдрүүлдэг.</span>
+                <span class="card__return"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg> Буцаах</span>
+              </span>
+            </span>
+          </button>
+          <span class="u-sr-only" id="description2">Цэнхэр тэнгэрийн дор улаан хаднууд сүндэрлэнэ.</span>
+        </article>
+        <article class="gallery__item" style="--i:2" data-category="Ой">
+          <button class="card" aria-pressed="false" aria-label="Ойн жим — тайлбар харуулах" aria-describedby="description3">
+            <span class="card__inner">
+              <span class="card__face card__face--front">
+                <img class="card__image" src="img/photo3.jpg" alt="Өндөр моддын завсраар нарны гэрэл тусна.">
+                <span class="card__caption"><small class="card__category u-mb-1">Ой</small><strong class="card__title">Ойн жим</strong></span>
+                <span class="card__turn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg></span>
+              </span>
+              <span class="card__face card__face--back" aria-hidden="true">
+                <strong class="card__title">Ойн жим</strong>
+                <span>Зэрэгцэн ургасан моддын бараан их бие гэрэлтэй навчсыг тодруулна. Доод хэсгийн жимийг дагаад ойн гүн рүү хараарай.</span>
+                <span class="card__return"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg> Буцаах</span>
+              </span>
+            </span>
+          </button>
+          <span class="u-sr-only" id="description3">Өндөр моддын завсраар нарны гэрэл тусна.</span>
+        </article>
+        <article class="gallery__item" style="--i:3" data-category="Ус">
+          <button class="card" aria-pressed="false" aria-label="Давалгааны хэмнэл — тайлбар харуулах" aria-describedby="description4">
+            <span class="card__inner">
+              <span class="card__face card__face--front">
+                <img class="card__image" src="img/photo4.jpg" alt="Далайн хөх давалгаа цайвар тэнгэртэй нийлнэ.">
+                <span class="card__caption"><small class="card__category u-mb-1">Ус</small><strong class="card__title">Давалгааны хэмнэл</strong></span>
+                <span class="card__turn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg></span>
+              </span>
+              <span class="card__face card__face--back" aria-hidden="true">
+                <strong class="card__title">Давалгааны хэмнэл</strong>
+                <span>Усны мандалтай нэг түвшнээс авсан энэ зурагт давалгаа уулын нуруу шиг харагдана. Тэнгэрийн сул зай хөдөлгөөнийг тодруулдаг.</span>
+                <span class="card__return"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg> Буцаах</span>
+              </span>
+            </span>
+          </button>
+          <span class="u-sr-only" id="description4">Далайн хөх давалгаа цайвар тэнгэртэй нийлнэ.</span>
+        </article>
+        <article class="gallery__item" style="--i:4" data-category="Уул">
+          <button class="card" aria-pressed="false" aria-label="Манант хөндий — тайлбар харуулах" aria-describedby="description5">
+            <span class="card__inner">
+              <span class="card__face card__face--front">
+                <img class="card__image" src="img/photo5.jpg" alt="Манан нөмөрсөн ногоон хөндийн дээгүүр нар цухуйна.">
+                <span class="card__caption"><small class="card__category u-mb-1">Уул</small><strong class="card__title">Манант хөндий</strong></span>
+                <span class="card__turn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg></span>
+              </span>
+              <span class="card__face card__face--back" aria-hidden="true">
+                <strong class="card__title">Манант хөндий</strong>
+                <span>Манан ойрын хад, алсын нурууг ялгаж харахад тусална. Нарны гэрэл хөндийн гүн рүү тусаж буйг ажиглаарай.</span>
+                <span class="card__return"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg> Буцаах</span>
+              </span>
+            </span>
+          </button>
+          <span class="u-sr-only" id="description5">Манан нөмөрсөн ногоон хөндийн дээгүүр нар цухуйна.</span>
+        </article>
+        <article class="gallery__item" style="--i:5" data-category="Уул">
+          <button class="card" aria-pressed="false" aria-label="Цаст оргил — тайлбар харуулах" aria-describedby="description6">
+            <span class="card__inner">
+              <span class="card__face card__face--front">
+                <img class="card__image" src="img/photo6.jpg" alt="Шилмүүст ойн цаана цаст уулс, хөх тэнгэр харагдана.">
+                <span class="card__caption"><small class="card__category u-mb-1">Уул</small><strong class="card__title">Цаст оргил</strong></span>
+                <span class="card__turn"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg></span>
+              </span>
+              <span class="card__face card__face--back" aria-hidden="true">
+                <strong class="card__title">Цаст оргил</strong>
+                <span>Ойрын модод, дундах хөндий, алсын цаст оргил гэсэн гурван хэсэг зургийг гүнтэй харагдуулна.</span>
+                <span class="card__return"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#flip"/></svg> Буцаах</span>
+              </span>
+            </span>
+          </button>
+          <span class="u-sr-only" id="description6">Шилмүүст ойн цаана цаст уулс, хөх тэнгэр харагдана.</span>
+        </article>
+      </div>
+    </section>
+    <section class="media" id="media" aria-labelledby="media-title">
+      <p class="label">Зураг ба дүрс</p>
+      <h2 class="u-mb-6" id="media-title">Мультимедиа</h2>
+      <div class="media__grid">
+        <figure>
+          <video controls playsinline preload="metadata" poster="img/photo1.jpg" aria-label="Байгалийн зургаан зураг">
+            <source src="video/clip.mp4" type="video/mp4">
+            <source src="video/clip.webm" type="video/webm">
+            <track src="video/clip.mn.vtt" kind="captions" srclang="mn" label="Монгол" default>
+            <a href="video/clip.mp4">Видео татах</a>
+          </video>
+          <figcaption class="media__caption u-mt-3">Зургаан агшин · 18 секунд · Монгол хадмалтай</figcaption>
+        </figure>
+        <figure>
+          <iframe src="composition.html" title="Зургийн зохиомжийн гуравны дүрмийн жишээ"
+            sandbox="" referrerpolicy="no-referrer"></iframe>
+          <figcaption class="media__caption u-mt-3">Гуравны дүрэм · Байшинг торны баруун доод огтлолцолд ойр байрлуулжээ.</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer class="footer container"><a href="../index.html">← Лабораторийн ажлууд</a><a href="https://unsplash.com" rel="noreferrer">Зургийн эх сурвалж · Unsplash</a></footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+@use "mixins" as m;
+@use "functions" as f;
+
+.gallery__intro {
+  @include m.flex-center(space-between, end);
+  flex-wrap: wrap;
+  gap: 22px;
+  margin-bottom: 28px;
+}
+.filters {
+  @include m.flex-center(null);
+  gap: 8px;
+  flex-wrap: wrap;
+
+  &__button {
+    padding: 9px 16px;
+    &[aria-pressed="true"] {
+      background: var(--accent);
+      color: var(--active);
+      border-color: var(--accent);
+    }
+  }
+  @include m.respond(phone, max) {
+    gap: 5px;
+    font-size: f.rem(13);
+    &__button { padding: 10px 9px; }
+  }
+}
+
+.gallery__grid, .media__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap);
+  @include m.respond(tablet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gallery__grid {
+  @include m.respond(desktop) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.gallery__item {
+  perspective: 1100px;
+  animation: arrive .5s ease-out backwards;
+  animation-delay: calc(var(--i) * 80ms);
+}

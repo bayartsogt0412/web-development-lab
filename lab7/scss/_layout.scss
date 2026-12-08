@@ -1,0 +1,60 @@
+@use "functions" as f;
+@use "mixins" as m;
+
+.container { width: min(90%, 1160px); margin-inline: auto; }
+.header__nav, .footer, .filters {
+  font-size: f.rem(14);
+  font-weight: 600;
+  color: var(--muted);
+}
+.header {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+
+  &__bar {
+    @include m.flex-center(null);
+    min-height: 72px;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding-block: 14px;
+  }
+  &__brand {
+    @include m.flex-center(null);
+    font-weight: 750;
+    font-size: f.rem(19);
+    gap: 10px;
+    margin-right: auto;
+
+    svg { width: 36px; height: 36px; color: var(--accent); }
+  }
+  &__nav {
+    @include m.flex-center(null);
+    order: 1;
+    width: 100%;
+    gap: 26px;
+    @include m.respond(tablet) { order: 0; width: auto; margin-right: 14px; }
+  }
+  &__theme {
+    @include m.flex-center;
+    width: 42px;
+    height: 42px;
+  }
+}
+.header__theme, .filters__button {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius-pill);
+  transition: transform var(--speed), color var(--speed), border-color var(--speed);
+
+  &:is(:hover, :focus-visible) {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+}
+.footer {
+  @include m.flex-center(space-between);
+  border-top: 1px solid var(--line);
+  padding-block: 26px;
+  gap: var(--gap);
+  flex-wrap: wrap;
+}

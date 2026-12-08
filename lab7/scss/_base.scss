@@ -1,0 +1,56 @@
+@use "functions" as f;
+@use "mixins" as m;
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Inter, Arial, sans-serif;
+  font-size: f.rem(16);
+  line-height: 1.5;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+  &:hover, &:focus-visible { color: var(--accent); }
+}
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+a:focus-visible, button:focus-visible, video:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+svg {
+  width: f.rem(20);
+  height: f.rem(20);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+section { padding-block: clamp(32px, 4vw, 58px); }
+p, h1, h2, figure { margin: 0; }
+p, figcaption { color: var(--muted); }
+h1, h2 { line-height: 1.12; letter-spacing: -.04em; margin: 9px 0 12px; }
+h1 { font-size: clamp(f.rem(34), 4.2vw, f.rem(56)); }
+h2 { font-size: clamp(f.rem(28), 3vw, f.rem(39)); }
+
+.label {
+  @include m.flex-center(null);
+  gap: 10px;
+  font-size: f.rem(12);
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 750;
+  letter-spacing: 1.8px;
+
+  &::before { content: ""; width: 26px; height: 3px; background: currentColor; }
+}

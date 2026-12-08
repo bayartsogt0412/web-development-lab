@@ -1,0 +1,32 @@
+@use "sass:math";
+@use "sass:color";
+
+// Жишээ нь rem(20) = 1.25rem. Суурь хэмжээ нь 16px.
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// sRGB сувгийн утгыг шугаман утга руу хөрвүүлнэ.
+@function linear($channel) {
+  $v: math.div($channel, 255);
+  @if $v <= 0.04045 { @return math.div($v, 12.92); }
+  @return math.pow(math.div($v + 0.055, 1.055), 2.4);
+}
+
+@function luminance($bg) {
+  $r: linear(color.channel($bg, "red", $space: rgb));
+  $g: linear(color.channel($bg, "green", $space: rgb));
+  $b: linear(color.channel($bg, "blue", $space: rgb));
+  @return 0.2126 * $r + 0.7152 * $g + 0.0722 * $b;
+}
+
+// Сонгосон шүүлтүүрийн дэвсгэр дээр илүү тод харагдах бичгийн өнгө.
+@function contrast($bg, $light: #fff, $dark: #0e1522) {
+  $l: luminance($bg) + 0.05;
+  $a: luminance($light) + 0.05;
+  $b: luminance($dark) + 0.05;
+  $light-ratio: math.div(math.max($a, $l), math.min($a, $l));
+  $dark-ratio: math.div(math.max($b, $l), math.min($b, $l));
+  @if $light-ratio >= $dark-ratio { @return $light; }
+  @return $dark;
+}

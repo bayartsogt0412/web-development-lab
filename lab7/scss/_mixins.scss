@@ -1,0 +1,14 @@
+@use "sass:map";
+@use "tokens" as t;
+
+@mixin respond($name, $limit: min) {
+  $width: map.get(t.$breakpoints, $name);
+  @if not $width { @error "Танихгүй breakpoint: #{$name}"; }
+  @media (#{$limit}-width: $width) { @content; }
+}
+
+@mixin flex-center($justify: center, $align: center) {
+  display: flex;
+  align-items: $align;
+  @if $justify != null { justify-content: $justify; }
+}

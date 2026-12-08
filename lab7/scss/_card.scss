@@ -1,0 +1,91 @@
+@use "functions" as f;
+@use "mixins" as m;
+
+.card {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.32;
+  min-height: 264px;
+  max-width: 100%;
+  min-width: 0;
+  text-align: left;
+  border-radius: var(--radius-card);
+  transform-style: preserve-3d;
+  transition: transform var(--speed), box-shadow var(--speed);
+
+  &:is(:hover, :focus-visible) {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 24px #091a3626;
+    .card__image { transform: scale(1.06); }
+  }
+  &__inner {
+    display: block;
+    position: relative;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform .6s ease;
+  }
+  &[aria-pressed="true"] &__inner { transform: rotateY(180deg); }
+
+  &__face {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    backface-visibility: hidden;
+
+    &--front {
+      background: #192639;
+      color: white;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(transparent 32%, rgba(4,12,25,.12) 48%, rgba(4,12,25,.87));
+      }
+    }
+    &--back {
+      transform: rotateY(180deg);
+      background: var(--panel);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 22px;
+      font-size: f.rem(15);
+      overflow: auto;
+      > span:first-of-type { color: var(--muted); }
+    }
+  }
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .55s ease;
+  }
+  &__caption, &__turn { position: absolute; z-index: 1; bottom: 21px; }
+  &__caption { left: 22px; right: 66px; }
+  &__category { display: block; font-size: f.rem(13); font-weight: 600; }
+  &__title {
+    display: block;
+    font-size: clamp(f.rem(21), 1.85vw, f.rem(27));
+    line-height: 1.14;
+    letter-spacing: -.02em;
+  }
+  &__turn {
+    @include m.flex-center;
+    right: 18px;
+    width: 39px;
+    height: 39px;
+    border: 1px solid #ffffff96;
+    background: #13213355;
+    border-radius: var(--radius-circle);
+  }
+  &__return {
+    @include m.flex-center(null);
+    margin-top: auto;
+    color: var(--accent);
+    gap: 7px;
+    font-weight: bold;
+  }
+}

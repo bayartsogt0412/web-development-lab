@@ -1,0 +1,15 @@
+@use "tokens" as t;
+@use "functions" as f;
+
+@each $step, $value in t.$spacing {
+  .u-mt-#{$step} { margin-top: f.rem($value); }
+  .u-mb-#{$step} { margin-bottom: f.rem($value); }
+}
+
+.u-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

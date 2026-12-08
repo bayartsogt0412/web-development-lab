@@ -1,0 +1,33 @@
+@use "sass:map";
+@use "functions" as f;
+
+$colors: (
+  light: (bg: #f6f8fc, panel: #fff, ink: #142137, muted: #52627a, line: #dce3ed, accent: #245ed6),
+  dark: (bg: #0e1522, panel: #192439, ink: #f1f5ff, muted: #b2c1db, line: #33425a, accent: #93bbff)
+);
+$radii: (card: 18px, pill: 30px, circle: 50%);
+$breakpoints: (phone: 480px, tablet: 680px, desktop: 1024px);
+$spacing: (1: 4, 3: 12, 6: 24);
+
+@mixin palette($mode) {
+  $palette: map.get($colors, $mode);
+  color-scheme: $mode;
+  @each $key, $value in $palette {
+    --#{$key}: #{$value};
+  }
+  --active: #{f.contrast(map.get($palette, accent))};
+}
+
+:root {
+  @include palette(light);
+  @each $name, $radius in $radii {
+    --radius-#{$name}: #{$radius};
+  }
+  @each $size, $width in $breakpoints {
+    --bp-#{$size}: #{$width};
+  }
+  --gap: #{f.rem(20)};
+  --speed: 240ms;
+}
+
+:root[data-theme="dark"] { @include palette(dark); }
