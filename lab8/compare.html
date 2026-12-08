@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Харьцуулалт · Лаборатори 8</title>
+  <link rel="stylesheet" href="css/gallery.css">
+  <link rel="stylesheet" href="css/compare.css">
+</head>
+<body>
+  <header><div class="shell"><a href="../index.html" class="logo navbar-brand d-flex align-items-center gap-2 me-auto fw-bold p-0">
+        <svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="currentColor" stroke="none"/><path stroke="white" d="m6 26 9-16 6 11 4-7 6 12H6Z"/><circle cx="23" cy="9" r="2" stroke="none" fill="white"/></svg>
+        Веб зохиомж
+      </a>
+    <nav aria-label="Лаборатори 8">
+      <a href="index.html">Bootstrap</a>
+      <a href="tailwind.html">Tailwind CSS</a>
+      <a href="compare.html" aria-current="page">Харьцуулалт</a>
+    </nav>
+  </div></header>
+  <main class="shell">
+    <p class="eyebrow">Лаборатори 08 · Хэмжилт</p>
+    <h1>Нэг цомог, хоёр арга</h1>
+    <p class="muted">Bootstrap 5.3.3 болон Tailwind CSS 4.1.13 · Lighthouse 12.4.0 · Гар утасны горим</p>
+    <div class="sheet">
+      <table aria-label="Файлын хэмжээ, классын тоо болон Lighthouse оноо">
+        <thead><tr><th scope="col">Үзүүлэлт</th><th scope="col">Bootstrap</th><th scope="col">Tailwind</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">HTML файл</th><td>17 259 Б</td><td>19 192 Б</td></tr>
+          <tr><th scope="row">Фреймворкийн CSS</th><td>232 803 Б</td><td>9 854 Б</td></tr>
+          <tr><th scope="row">Нийт CSS</th><td>237 695 Б</td><td>13 651 Б</td></tr>
+          <tr><th scope="row">Нийтлэг JavaScript</th><td>3 277 Б</td><td>3 277 Б</td></tr>
+          <tr><th scope="row">Нэг картын бүх класс</th><td>35</td><td>39</td></tr>
+          <tr><th scope="row">Картын товчны класс</th><td>6</td><td>6</td></tr>
+          <tr><th scope="row">Гүйцэтгэл</th><td>82 / 100</td><td>95 / 100</td></tr>
+          <tr><th scope="row">Хүртээмж</th><td>100 / 100</td><td>100 / 100</td></tr>
+          <tr><th scope="row">Сайн туршлага</th><td>100 / 100</td><td>100 / 100</td></tr>
+          <tr><th scope="row">Хайлтын оновчлол</th><td>100 / 100</td><td>100 / 100</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h2>Дүгнэлт</h2>
+    <p>Энэ цомгийн Tailwind хувилбарын нийт CSS 17.4 дахин бага хэмжээтэй гарсан. Tailwind CLI нь хуудсанд ашигласан классуудын дүрмийг үүсгэдэг бол Bootstrap-ийн бэлэн загварын файлд ашиглаагүй бүрэлдэхүүнүүдийн дүрэм ч багтдаг. Нэг картын HTML дотор Bootstrap-д 35, Tailwind-д 39 класс бичсэн. Bootstrap-ийн бэлэн бүрэлдэхүүнээр маягт, цэс угсрахад хялбар байлаа. Харин энэ цомогт CSS-ийн хэмжээг багасгахыг зоривол би Tailwind-ийг сонгоно.</p>
+    <h2>Хэмжилтийн арга</h2>
+    <p>Файлын хэмжээг сүлжээний шахалтгүйгээр байтаар (Б) харуулав. Нийт CSS-д фреймворк, тухайн хувилбарын нэмэлт загвар болон нийтлэг gallery.css орсон. Зураг, видеог CSS-д тооцоогүй. Эхний article элемент болон доторх бүх элементийн class утгыг зайгаар салгаж, давхардлыг оролцуулан тоолов. Товчны классын тоо уг нийлбэрт багтсан.</p>
+    <p>Chromium 133 дээр хувилбар бүрийг нэг удаа Lighthouse Mobile горимоор хэмжив. CDN-ийн саатлыг хасахын тулд хэмжилтэд Bootstrap-ийн ижил хувилбарыг локал серверээс ачаалав. Нийтлэх хуудсанд CDN холбоос ашигласан. Төхөөрөмж, сүлжээ болон кэшээс шалтгаалан оноо өөрчлөгдөж болно.</p>
+    <div class="reports">
+      <a href="results/index.json" download>Bootstrap тайлан ↓</a>
+      <a href="results/tailwind.json" download>Tailwind тайлан ↓</a>
+    </div>
+  </main>
+  <footer class="shell section-line"><a href="../index.html">← Лабораторийн ажлууд</a></footer>
+</body>
+</html>

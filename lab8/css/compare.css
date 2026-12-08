@@ -1,0 +1,26 @@
+* { box-sizing:border-box; }
+body { background:#f6f8fc; color:#142137; }
+header { background:white; border-bottom:1px solid var(--line); }
+header .shell, .logo, nav, .reports { display:flex; align-items:center; flex-wrap:wrap; gap:16px; }
+header .shell { min-height:76px; padding-block:16px; justify-content:space-between; }
+.logo { font-size:20px; font-weight:700; gap:8px; }
+main.shell,footer.shell { max-width:900px; }
+main { padding-block:48px; }
+h2 { font-size:26px; margin:32px 0 12px; }
+p + p { margin-top:14px; }
+.sheet { background:white; border:1px solid var(--line); border-radius:16px; margin-block:28px; overflow:hidden; }
+table { width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums; }
+th,td { padding:13px 20px; text-align:right; }
+th:first-child { text-align:left; }
+tbody th { font-weight:500; }
+thead { background:#1e4fb9; color:white; }
+tbody tr + tr { border-top:1px solid var(--line); }
+tbody tr:nth-child(7) { background:#e8efff; color:#173d8a; font-weight:700; }
+.reports { margin-top:24px; }
+.reports a { background:#245ed6; color:white; border-radius:9px; padding:10px 16px; font-weight:600; }
+footer { padding-block:24px; }
+@media(max-width:550px) {
+  th,td { font-size:13px; padding:12px 6px; }
+  td { white-space:nowrap; }
+  nav { font-size:13px; gap:12px; }
+}
