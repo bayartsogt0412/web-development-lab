@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="mn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Зургийн цомгийн санал хүсэлтийн маягтыг JavaScript-аар шалгах лабораторийн ажил.">
+  <title>Санал хүсэлт · Лаборатори 9</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="js/validators.js"></script>
+  <script defer src="js/algorithms.js"></script>
+  <script defer src="js/form.js"></script>
+  <script defer src="js/experiments.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="../index.html">Веб зохиомж</a>
+      <nav aria-label="Үндсэн цэс">
+        <a href="../lab8/index.html">Зургийн цомог</a>
+        <a href="#lab">JavaScript туршилт</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="layout">
+      <section class="intro" aria-labelledby="heading">
+        <p class="kicker">Лаборатори 09</p>
+        <h1 id="heading">Санал хүсэлт</h1>
+        <p>Зургийн цомгийн талаар сэтгэгдлээ бичээрэй. Энэ маягт таны оруулсан утгыг хөтөч дээр шалгана.</p>
+        <figure>
+          <img src="img/lake.webp" alt="Уулсын дундах нуурын усанд эргийн модон байшин тусжээ." width="880" height="580">
+          <figcaption>Уулсын толь <span>Байгалийн өнгө цомгоос</span></figcaption>
+        </figure>
+      </section>
+      <form method="post" id="feedback" aria-labelledby="form-heading" novalidate>
+        <h2 id="form-heading">Санал бичих</h2>
+        <p class="lead">Дөрвөн талбарыг бөглөөд шалгана уу.</p>
+        <div class="field">
+          <label for="name">Нэр</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Таны нэр" required aria-describedby="name-hint name-error">
+          <small id="name-hint">2–50 тэмдэгт, тоо оруулахгүй.</small>
+          <p class="error" id="name-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="email">Имэйл хаяг</label>
+          <input id="email" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="name@example.com" required aria-describedby="email-error">
+          <p class="error" id="email-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="password">Туршилтын нууц үг</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-hint password-error">
+          <small id="password-hint">Дор хаяж 8 тэмдэгттэй, зайгүй, үсэг ба тоо агуулсан байна.</small>
+          <p class="error" id="password-error" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <div class="label-row"><label for="message">Санал хүсэлт</label><span id="count">0 / 500</span></div>
+          <textarea id="message" name="message" rows="4" placeholder="Аль зураг танд таалагдсан бэ?" required aria-describedby="message-hint message-error"></textarea>
+          <small id="message-hint">10–500 тэмдэгт.</small>
+          <p class="error" id="message-error" aria-live="polite"></p>
+        </div>
+        <noscript>Маягтаа шалгахын тулд JavaScript-ийг идэвхжүүлнэ үү.</noscript>
+        <button type="submit" disabled>Маягт шалгах</button>
+        <p id="status" role="status"></p>
+      </form>
+    </div>
+    <section id="lab" aria-labelledby="lab-title">
+      <h2 id="lab-title">JavaScript туршилт</h2>
+      <details>
+        <summary>Өгөгдлийн төрөл ба хөрвүүлэлт</summary>
+        <p>F12 → Console хэсэгт мөн хүснэгтээр харж болно. 0.1 болон 0.2-ыг хоёртын бутархайгаар ойролцоолж хадгалдаг тул нийлбэр нь 0.30000000000000004 гарна.</p>
+        <table><thead><tr><th scope="col">Илэрхийлэл</th><th scope="col">Утга</th><th scope="col">Төрөл</th></tr></thead><tbody id="types"></tbody></table>
+      </details>
+      <details>
+        <summary>Найман алгоритмын жишээ</summary>
+        <p>Эдгээр функцийг F12 → Console хэсэгт өөр утгаар дуудаж туршаарай.</p>
+        <table><thead><tr><th scope="col">Функцийн дуудлага</th><th scope="col">Үр дүн</th></tr></thead><tbody id="examples"></tbody></table>
+      </details>
+    </section>
+  </main>
+  <footer class="wrap"><a href="../index.html">← Лабораторийн ажлууд</a></footer>
+</body>
+</html>
