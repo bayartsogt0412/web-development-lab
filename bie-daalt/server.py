@@ -1,5 +1,7 @@
 """Run with Python 3. Orders are stored outside the public site directory."""
 from datetime import date
+import argparse
+import admin
 import json
 import os
 import re
@@ -26,6 +28,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         path = urlsplit(self.path).path.lstrip("/") or "index.html"
+        if path.split("/")[0] == "admin":
+            return admin.handle(self, DATABASE, "/" + path)
         if path == "config.js":
             self.reply(200, "text/javascript", b'window.ORDER_API="/api/orders";')
         elif path in FILES:
@@ -34,6 +38,8 @@ class Handler(BaseHTTPRequestHandler):
             self.send_error(404)
 
     def do_POST(self):
+        if self.path.startswith("/admin/"):
+            return admin.handle(self, DATABASE, self.path)
         if self.path != "/api/orders":
             return self.send_error(404)
         if self.headers.get_content_type() != "application/json":
@@ -68,6 +74,9 @@ class Handler(BaseHTTPRequestHandler):
         self.reply(201, "application/json", json.dumps({"id":key}).encode())
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--setup-admin", action="store_true")
+    args = parser.parse_args()
     DATABASE.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DATABASE) as db:
         db.execute("CREATE TABLE IF NOT EXISTS orders (id TEXT PRIMARY KEY, model TEXT, name TEXT, "
@@ -76,5 +85,11 @@ if __name__ == "__main__":
         for column in ("visit", "note"):
             if column not in columns:
                 db.execute(f"ALTER TABLE orders ADD COLUMN {column} TEXT DEFAULT ''")
+        admin.initialize(db)
+        if args.setup_admin:
+            admin.setup(db)
+    if args.setup_admin:
+        print("Admin password saved.")
+        raise SystemExit(0)
     print("Ундарга · http://localhost:8080", flush=True)
     ThreadingHTTPServer(("127.0.0.1", 8080), Handler).serve_forever()
